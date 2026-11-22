@@ -4,7 +4,11 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+thiserror = "1"
 
 [lib]
 name = "sigmaos_aurweb"
 path = "src/lib.rs"
+
+[dev-dependencies]
+tempfile = "3"

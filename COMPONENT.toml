@@ -4,13 +4,13 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "aurweb component: real implementation with passing tests."
-upstream = []
+upstream = ["https://github.com/archlinux/aurweb"]
 
 [contract]
-provides = ["component"]
+provides = ["aur-package-model", "rpc-v5", "search-rank"]
 depends_on = []
 
 [maturity]
 status = "Implemented"
-test_evidence = "Compiles and passes AAA unit tests"
+test_evidence = "cargo test: 4 tests pass (package model, RPC, search)"
 next_milestone = "Hardware and runtime integration"
