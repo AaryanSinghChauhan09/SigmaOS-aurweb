@@ -14,9 +14,11 @@
 pub mod error;
 pub mod package;
 pub mod rpc;
+pub mod server;
 pub mod user;
 
 pub use error::AurError;
 pub use package::{AurPackage, PackageFlag, PackageState, maintainer_names};
 pub use rpc::{RpcInfo, RpcMultiInfo, RpcResult, RpcSearch, info_response, search_packages, search_response};
+pub use server::{AurStore, RpcResponse, handle_rpc, serve};
 pub use user::{User, UserType};

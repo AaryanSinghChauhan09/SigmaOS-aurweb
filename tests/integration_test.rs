@@ -21,3 +21,21 @@ fn test_aur_workflow() {
     let hits = search_packages(&pkgs, "test");
     assert_eq!(hits.len(), 1);
 }
+
+#[test]
+fn test_rpc_server_endpoints() {
+    let mut store = sigmaos_aurweb::AurStore::new();
+    let mut p = sigmaos_aurweb::AurPackage::new("srvpkg");
+    p.version = "1.0-1".into();
+    p.votes = 3;
+    store.add(p);
+
+    let info = sigmaos_aurweb::handle_rpc(&store, "/rpc/v5/info", "arg[]=srvpkg");
+    assert!(info.body.contains("srvpkg"));
+
+    let search = sigmaos_aurweb::handle_rpc(&store, "/rpc/v5/search", "arg=srv");
+    assert!(search.body.contains("srvpkg"));
+
+    let bad = sigmaos_aurweb::handle_rpc(&store, "/nope", "");
+    assert_eq!(bad.status, 400);
+}
