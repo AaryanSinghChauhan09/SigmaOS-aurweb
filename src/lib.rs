@@ -13,6 +13,7 @@
 
 pub mod error;
 pub mod package;
+pub mod persist;
 pub mod rpc;
 pub mod server;
 pub mod user;
@@ -20,5 +21,6 @@ pub mod user;
 pub use error::AurError;
 pub use package::{AurPackage, PackageFlag, PackageState, maintainer_names};
 pub use rpc::{RpcInfo, RpcMultiInfo, RpcResult, RpcSearch, info_response, search_packages, search_response};
+pub use persist::{default_store_path, load_store, package_from_json, package_to_json, save_store};
 pub use server::{AurStore, RpcResponse, handle_rpc, serve};
 pub use user::{User, UserType};
