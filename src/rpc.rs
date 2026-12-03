@@ -136,8 +136,8 @@ pub fn info_response(pkg: &AurPackage) -> RpcInfo {
         last_modified: pkg.last_modified,
         id: 0,
         url_path: format!("/pkg/{}", pkg.name),
-        snapshot_url: format!("https://aur.archlinux.org/cgit/aur.git/snapshot/{}", pkg.name),
-        git_url: format!("https://aur.archlinux.org/{}.git", pkg.name),
+        snapshot_url: format!("https://aur.mirror.sigmaos.org/cgit/aur.git/snapshot/{}", pkg.name),
+        git_url: format!("https://aur.mirror.sigmaos.org/{}.git", pkg.name),
     }
 }
 
