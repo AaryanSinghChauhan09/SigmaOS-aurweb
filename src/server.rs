@@ -10,7 +10,7 @@ use std::io::{Read, Write};
 use std::net::TcpListener;
 
 use crate::package::AurPackage;
-use crate::rpc::{RpcType, info_response, search_packages, search_response};
+use crate::rpc::{info_response, search_packages, search_response};
 
 /// In-memory AUR store.
 #[derive(Debug, Default)]
@@ -75,7 +75,11 @@ pub fn handle_rpc(store: &AurStore, method: &str, query: &str) -> RpcResponse {
             json_response("multiinfo", results)
         }
         RpcOp::Search => {
-            let q = params.get("arg").and_then(|v| v.first()).cloned().unwrap_or_default();
+            let q = params
+                .get("arg")
+                .and_then(|v| v.first())
+                .cloned()
+                .unwrap_or_default();
             let all: Vec<AurPackage> = store.all().into_iter().cloned().collect();
             let hits = search_packages(&all, &q);
             let results: Vec<String> = hits.iter().map(|p| search_json(p)).collect();
@@ -229,10 +233,16 @@ pub fn serve(store: AurStore, addr: &str) -> std::io::Result<()> {
             continue;
         }
         let req = String::from_utf8_lossy(&buf[..n]);
-        let (method, path_query) = parse_request_line(&req);
-        let (path, query) = path_query.split_once('?').unwrap_or((path_query.as_str(), ""));
+        let (_method, path_query) = parse_request_line(&req);
+        let (path, query) = path_query
+            .split_once('?')
+            .unwrap_or((path_query.as_str(), ""));
         let resp = handle_rpc(&store, path, query);
-        let status_text = if resp.status == 200 { "OK" } else { "Bad Request" };
+        let status_text = if resp.status == 200 {
+            "OK"
+        } else {
+            "Bad Request"
+        };
         let http = format!(
             "HTTP/1.1 {} {}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
             resp.status,

@@ -4,7 +4,6 @@
 //! (one package per line) so the RPC server can survive restarts
 //! without a database dependency.
 
-use std::collections::BTreeMap;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 
@@ -98,10 +97,15 @@ pub fn load_store(path: &Path) -> std::io::Result<AurStore> {
     Ok(store)
 }
 
-/// Default store path (`~/.local/share/sigmaos-aurweb/packages.jsonl`).
+/// Default store path (`$XDG_DATA_HOME/sigmaos-aurweb/packages.jsonl`).
 pub fn default_store_path() -> PathBuf {
-    let home = std::env::var("HOME").unwrap_or_else(|_| "/tmp".into());
-    PathBuf::from(home).join(".local/share/sigmaos-aurweb/packages.jsonl")
+    PathBuf::from(std::env::var("XDG_DATA_HOME").unwrap_or_else(|_| {
+        format!(
+            "{}/.local/share",
+            std::env::var("HOME").unwrap_or_else(|_| "/tmp".into())
+        )
+    }))
+    .join("sigmaos-aurweb/packages.jsonl")
 }
 
 fn json_str(s: &str) -> String {
@@ -149,7 +153,7 @@ fn json_num<T: std::str::FromStr>(line: &str, key: &str) -> Option<T> {
     let start = line.find(&pat)? + pat.len();
     let rest = line[start..].trim_start();
     let end = rest
-        .find(|c: char| c == ',' || c == '}' || c == ']')
+        .find(|c: char| [',', '}', ']'].contains(&c))
         .unwrap_or(rest.len());
     rest[..end].trim().parse().ok()
 }
@@ -170,7 +174,9 @@ fn json_bool(line: &str, key: &str) -> Option<bool> {
 /// Extract a string array field `"key":["a","b"]`.
 fn json_array(line: &str, key: &str) -> Vec<String> {
     let pat = format!("\"{}\":[", key);
-    let Some(start) = line.find(&pat) else { return Vec::new() };
+    let Some(start) = line.find(&pat) else {
+        return Vec::new();
+    };
     let rest = &line[start + pat.len()..];
     let end = rest.find(']').unwrap_or(rest.len());
     let inner = &rest[..end];
@@ -188,7 +194,10 @@ fn json_array(line: &str, key: &str) -> Vec<String> {
             }
             '\\' if in_str => {
                 if let Some(n) = chars.next() {
-                    cur.push(match n { 'n' => '\n', other => other });
+                    cur.push(match n {
+                        'n' => '\n',
+                        other => other,
+                    });
                 }
             }
             c if in_str => cur.push(c),

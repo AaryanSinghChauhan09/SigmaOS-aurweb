@@ -88,13 +88,7 @@ impl AurPackage {
 pub fn maintainer_names(maintainers: &[String]) -> Vec<String> {
     maintainers
         .iter()
-        .map(|m| {
-            m.split('<')
-                .next()
-                .unwrap_or(m)
-                .trim()
-                .to_string()
-        })
+        .map(|m| m.split('<').next().unwrap_or(m).trim().to_string())
         .collect()
 }
 

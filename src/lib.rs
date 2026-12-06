@@ -19,8 +19,10 @@ pub mod server;
 pub mod user;
 
 pub use error::AurError;
-pub use package::{AurPackage, PackageFlag, PackageState, maintainer_names};
-pub use rpc::{RpcInfo, RpcMultiInfo, RpcResult, RpcSearch, info_response, search_packages, search_response};
+pub use package::{maintainer_names, AurPackage, PackageFlag, PackageState};
 pub use persist::{default_store_path, load_store, package_from_json, package_to_json, save_store};
-pub use server::{AurStore, RpcResponse, handle_rpc, serve};
+pub use rpc::{
+    info_response, search_packages, search_response, RpcInfo, RpcMultiInfo, RpcResult, RpcSearch,
+};
+pub use server::{handle_rpc, serve, AurStore, RpcResponse};
 pub use user::{User, UserType};

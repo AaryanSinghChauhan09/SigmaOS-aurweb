@@ -4,8 +4,7 @@
 //! `{resultcount, results, type, version}` envelopes and per-package
 //! info objects.
 
-use crate::package::{AurPackage, PackageState, maintainer_names};
-use crate::user::UserType;
+use crate::package::{maintainer_names, AurPackage};
 
 /// RPC operation type.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -136,7 +135,10 @@ pub fn info_response(pkg: &AurPackage) -> RpcInfo {
         last_modified: pkg.last_modified,
         id: 0,
         url_path: format!("/pkg/{}", pkg.name),
-        snapshot_url: format!("https://aur.mirror.sigmaos.org/cgit/aur.git/snapshot/{}", pkg.name),
+        snapshot_url: format!(
+            "https://aur.mirror.sigmaos.org/cgit/aur.git/snapshot/{}",
+            pkg.name
+        ),
         git_url: format!("https://aur.mirror.sigmaos.org/{}.git", pkg.name),
     }
 }
@@ -152,7 +154,10 @@ pub fn search_response(pkg: &AurPackage) -> RpcSearch {
         num_votes: pkg.votes,
         popularity: pkg.popularity,
         out_of_date: pkg.out_of_date,
-        maintainer: maintainer_names(&pkg.maintainers).first().cloned().unwrap_or_default(),
+        maintainer: maintainer_names(&pkg.maintainers)
+            .first()
+            .cloned()
+            .unwrap_or_default(),
     }
 }
 
@@ -161,10 +166,7 @@ pub fn search_packages<'a>(packages: &'a [AurPackage], query: &str) -> Vec<&'a A
     let q = query.to_lowercase();
     let mut hits: Vec<&AurPackage> = packages
         .iter()
-        .filter(|p| {
-            p.name.to_lowercase().contains(&q)
-                || p.description.to_lowercase().contains(&q)
-        })
+        .filter(|p| p.name.to_lowercase().contains(&q) || p.description.to_lowercase().contains(&q))
         .collect();
     hits.sort_by(|a, b| {
         // Name prefix match first, then votes desc.
@@ -199,8 +201,16 @@ mod tests {
     #[test]
     fn test_search_ranking() {
         let pkgs = vec![
-            { let mut p = pkg("foobar"); p.votes = 1; p },
-            { let mut p = pkg("foo"); p.votes = 100; p },
+            {
+                let mut p = pkg("foobar");
+                p.votes = 1;
+                p
+            },
+            {
+                let mut p = pkg("foo");
+                p.votes = 100;
+                p
+            },
         ];
         let hits = search_packages(&pkgs, "foo");
         assert_eq!(hits[0].name, "foo"); // exact prefix + more votes
