@@ -1,6 +1,6 @@
 ---
 name: sigmaos-aurweb-maintenance
-description: Maintain SigmaOS-aurweb (system): aurweb component: real implementation with passing tests.
+description: "Maintain SigmaOS-aurweb (system): aurweb component: real implementation with passing tests."
 ---
 
 # SigmaOS-aurweb Maintenance & Parity Skill
