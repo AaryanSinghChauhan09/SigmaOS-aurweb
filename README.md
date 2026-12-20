@@ -1,6 +1,6 @@
 # SigmaOS-aurweb
 
-No GitHub description is set; component scope remains unclassified.
+aurweb component: real implementation with passing tests.
 
 - **Category:** Package Management
 - **Engine:** package_helper
