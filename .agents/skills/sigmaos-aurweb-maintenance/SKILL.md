@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-aurweb` code, tests, manifests, or do
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "aur-package-model", "rpc-v5", "search-rank" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test: 4 tests pass (package model, RPC, search)
+- **Next Milestone:** Hardware and runtime integration
+- **CI Workflows:** ci.yml, component-ci.yml
+- **Git State:** `main` @ b4c9719; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
