@@ -11,13 +11,13 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 8 source file(s), ~992 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(readme): replace placeholder with registry description (2026-12-20)
-- **Working tree:** clean
+- **Last commit:** docs(wiki): remove stray .bak migration artifacts (2026-12-20)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-aurweb.git
-- **Unpushed commits:** 1
+- **Unpushed commits:** 2
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** aur-package-model, rpc-v5, search-rank
