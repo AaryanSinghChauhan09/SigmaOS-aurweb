@@ -4,7 +4,7 @@ aurweb component: real implementation with passing tests
 
 ## Component contract
 
-- **Provides:** aur-package-model, rpc-v5, search-rank
+- **Provides:** `aur-package-model`, `rpc-v5`, `search-rank`
 - **Maturity:** Implemented
 - **Language:** rust
 
