@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** `aur-package-model`, `rpc-v5`, `search-rank`
+- **Provides:** aur-package-model, rpc-v5, search-rank
 - **Depends on:** —
 
 ## What's next
