@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "aurweb component: real implementation with passing tests."
+license = "GPL-3.0-or-later"
 upstream = ["https://github.com/archlinux/aurweb"]
 
 [contract]
